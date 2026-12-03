@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import io
-import os
 import re
 import sqlite3
 import uuid
@@ -18,6 +17,8 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pypdf import PdfReader
+
+from app.settings import model_settings
 
 SUPPORTED_SUFFIXES = {".pdf", ".docx", ".txt", ".md"}
 MAX_UPLOAD_BYTES = 12 * 1024 * 1024
@@ -65,13 +66,14 @@ def extract_text(filename: str, content: bytes) -> str:
 
 
 def deepseek_client() -> ChatOpenAI | None:
-    key = os.getenv("AI_EDITOR_API_KEY", "").strip()
+    settings = model_settings()
+    key = settings["AI_EDITOR_API_KEY"].strip()
     if not key:
         return None
     return ChatOpenAI(
         api_key=key,  # type: ignore[arg-type]
-        base_url=os.getenv("AI_EDITOR_BASE_URL", "https://api.deepseek.com"),
-        model=os.getenv("AI_EDITOR_MODEL", "deepseek-chat"),
+        base_url=settings["AI_EDITOR_BASE_URL"] or "https://api.deepseek.com",
+        model=settings["AI_EDITOR_MODEL"] or "deepseek-chat",
         temperature=0,
         timeout=60,
         max_retries=1,

@@ -8,7 +8,7 @@ files = subprocess.check_output(['git', '-c', f'safe.directory={root.as_posix()}
 problems = []
 for name in filter(None, files):
     path = root / name
-    if name.startswith(('data/', 'node_modules/', '.venv/')) or (path.name.startswith('.env') and path.name != '.env.example'):
+    if name.startswith(('data/', 'node_modules/', '.venv/')) or path.name.startswith(".ai-editor-config-") or (path.name.startswith('.env') and path.name != '.env.example'):
         problems.append((name, 'private runtime file'))
     content = path.read_text(encoding='utf-8', errors='replace')
     if re.search(r'(?i)\bker' + r'nel\b|KER' + r'NEL_', content):

@@ -10,4 +10,5 @@ services:
       - ./data:/app/data
     environment:
       AI_EDITOR_DATA_DIR: /app/data
+      AI_EDITOR_CONFIG_FILE: /app/data/.env
     restart: unless-stopped

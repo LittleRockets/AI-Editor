@@ -17,3 +17,5 @@ dist/
 .test-temp*/
 *.egg-info/
 build/
+
+.ai-editor-config-*

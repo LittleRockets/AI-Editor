@@ -22,25 +22,15 @@ Windows PowerShell：
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-Copy-Item .env.example .env
 ```
 
 macOS / Linux：
 
 ```sh
 source .venv/bin/activate
-cp .env.example .env
 ```
 
-编辑 `.env`，填写**自己的**模型供应商配置。API Key 只保存在服务端，不通过接口返回，不会打包进网页。
-
-```dotenv
-AI_EDITOR_API_KEY=
-AI_EDITOR_BASE_URL=https://api.deepseek.com
-AI_EDITOR_MODEL=deepseek-chat
-```
-
-使用兼容 OpenAI Chat Completions 的供应商时，修改地址与模型即可。留空 Key 也可启动，编辑、快照、导出、知识库原文摘录及本地规则绘图仍可使用；模型续写和提炼需自行配置 Key。
+首次启动无需准备 `.env` 或 API Key。打开应用后，在「模型设置」填写自己的 API 地址、模型名称和 API Key，点击「保存并应用」即可，**无需重启**。也可以选择「稍后配置」先使用本地编辑、导出、知识摘录和规则绘图。
 
 ```sh
 python -m pip install -e .
@@ -49,7 +39,7 @@ npm run build
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-打开 <http://127.0.0.1:8000>。开发前端可另开终端运行 `npm run dev`，打开终端显示的地址。修改 `.env` 后重启后端。
+打开 <http://127.0.0.1:8000>。开发前端可另开终端运行 `npm run dev`，打开终端显示的地址。模型设置保存后立即生效；下次启动自动读取。
 
 安装了 uv 时，可用 `uv sync --frozen --group dev` 安装锁定的 Python 依赖，再用 `uv run uvicorn app.main:app --host 127.0.0.1 --port 8000` 启动。
 
@@ -59,11 +49,22 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 docker compose up --build -d
 ```
 
-无需 `.env` 也可以启动，未配置 Key 时使用本地编辑与规则功能。启用模型前，在项目根目录将 `.env.example` 复制为 `.env`，填入自己的 API Key，再运行 `docker compose up -d --force-recreate`。Windows PowerShell 可使用 `Copy-Item .env.example .env`（仅在 `.env` 不存在时执行，避免覆盖已有配置）。
+首次启动直接运行上面的命令，然后打开 <http://127.0.0.1:8000>，在「模型设置」输入自己的 API Key。不需要提前创建配置文件。
 
 配置中的 `.env`、构建目录和 `./data` 均相对于 `compose.yaml` 所在目录，不依赖项目的 Windows 绝对路径。服务只监听本机 8000 端口，资料持久化到 `./data`。Linux 镜像包含 Noto CJK 字体；本机也可用 `AI_EDITOR_CJK_FONT` 指定中文字体，PDF 建议使用支持 TrueType 轮廓的字体。
 
 如果本机 8000 端口已被占用，可在 `.env` 设置 `AI_EDITOR_PORT=8001`，然后重新运行 `docker compose up -d`，通过 <http://127.0.0.1:8001> 访问。也可在 PowerShell 中临时执行 `$env:AI_EDITOR_PORT="8001"` 后启动。该设置只改变 Docker 对外端口。
+
+## 模型配置的保存位置
+
+- 本机 Python 运行：首次保存自动创建项目根目录 `.env`；保留其中已有的端口和数据目录设置。
+- Docker 运行：自动创建 `./data/.env`，通过数据目录持久化；重启、重建容器后仍然有效。
+- 页面只返回配置状态、API 地址和模型名，不回显 Key；再次打开设置时 Key 留空表示保留原密钥，输入新值则替换。
+- 保存只写入本机文件，不调用模型供应商。后续使用 AI 功能时才调用所配置的供应商，是否可用取决于 Key、模型权限和供应商服务。
+
+支持兼容 OpenAI 的 Chat Completions 接口，例如 DeepSeek 地址 `https://api.deepseek.com`，或 OpenAI 地址 `https://api.openai.com/v1`。请填写供应商实际提供的模型名称。
+
+高级使用可参考 `.env.example` 手动配置；手动改动模型配置文件也会在下一次 AI 请求生效。Docker 中网页保存的 `./data/.env` 优先于容器环境里的模型设置。端口仍通过项目根目录 `.env` 中的 `AI_EDITOR_PORT` 或启动环境变量控制。可通过 `AI_EDITOR_CONFIG_FILE` 指定模型配置文件位置。
 
 ## 使用与数据
 

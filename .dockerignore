@@ -9,3 +9,5 @@ __pycache__
 .test-temp*
 *.egg-info
 build
+
+.ai-editor-config-*
