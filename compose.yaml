@@ -2,8 +2,10 @@ services:
   ai-editor:
     build: .
     ports:
-      - "127.0.0.1:8000:8000"
-    env_file: .env
+      - "127.0.0.1:${AI_EDITOR_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
     volumes:
       - ./data:/app/data
     environment:

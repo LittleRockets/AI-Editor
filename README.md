@@ -59,7 +59,11 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 docker compose up --build -d
 ```
 
-先创建并配置 `.env`。服务只监听本机 8000 端口，资料持久化到 `./data`。Linux 镜像包含 Noto CJK 字体；本机也可用 `AI_EDITOR_CJK_FONT` 指定中文字体，PDF 建议使用支持 TrueType 轮廓的字体。
+无需 `.env` 也可以启动，未配置 Key 时使用本地编辑与规则功能。启用模型前，在项目根目录将 `.env.example` 复制为 `.env`，填入自己的 API Key，再运行 `docker compose up -d --force-recreate`。Windows PowerShell 可使用 `Copy-Item .env.example .env`（仅在 `.env` 不存在时执行，避免覆盖已有配置）。
+
+配置中的 `.env`、构建目录和 `./data` 均相对于 `compose.yaml` 所在目录，不依赖项目的 Windows 绝对路径。服务只监听本机 8000 端口，资料持久化到 `./data`。Linux 镜像包含 Noto CJK 字体；本机也可用 `AI_EDITOR_CJK_FONT` 指定中文字体，PDF 建议使用支持 TrueType 轮廓的字体。
+
+如果本机 8000 端口已被占用，可在 `.env` 设置 `AI_EDITOR_PORT=8001`，然后重新运行 `docker compose up -d`，通过 <http://127.0.0.1:8001> 访问。也可在 PowerShell 中临时执行 `$env:AI_EDITOR_PORT="8001"` 后启动。该设置只改变 Docker 对外端口。
 
 ## 使用与数据
 
