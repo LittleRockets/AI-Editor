@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-labelledby="title desc">
+<title id="title">AI-Editor — Write. Connect. Visualize.</title>
+<desc id="desc">An open-source workspace for AI-assisted documents, local knowledge and editable diagrams.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#080e1c"/><stop offset="1" stop-color="#142b4a"/></linearGradient>
+  <linearGradient id="blue" x2="1" y2="1"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+</defs>
+<rect width="1280" height="330" rx="24" fill="url(#bg)"/>
+<circle cx="1190" cy="18" r="220" fill="#1d4ed8" opacity=".1"/>
+<circle cx="1030" cy="360" r="230" fill="#0891b2" opacity=".08"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
+<rect x="58" y="47" width="54" height="54" rx="16" fill="url(#blue)"/>
+<g fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M72 84l3-11 17-17 8 8-17 17-11 3zM87 61l8 8M74 79l4 4"/></g>
+<text x="131" y="83" font-size="16" font-weight="600" letter-spacing="3" fill="#93c5fd">YOUR IDEAS, CONNECTED.</text>
+<text x="56" y="170" font-size="68" font-weight="750" letter-spacing="-2" fill="#f8fafc">AI-Editor</text>
+<text x="60" y="217" font-size="25" fill="#cbd5e1">Write. Connect. Visualize.</text>
+<text x="60" y="279" font-size="14" letter-spacing="1.5" fill="#94a3b8">AI DOCUMENTS  /  LOCAL KNOWLEDGE  /  DRAW.IO</text>
+<g transform="translate(750 42)">
+  <rect width="208" height="246" rx="15" fill="#eff6ff" transform="rotate(-6 104 123)"/>
+  <rect x="-1" y="-1" width="208" height="246" rx="15" fill="#fff" stroke="#cbd5e1"/>
+  <rect x="24" y="25" width="54" height="7" rx="3" fill="#2563eb"/>
+  <rect x="24" y="49" width="142" height="10" rx="4" fill="#1e293b"/>
+  <rect x="24" y="74" width="156" height="5" rx="2" fill="#cbd5e1"/>
+  <rect x="24" y="86" width="136" height="5" rx="2" fill="#cbd5e1"/>
+  <path d="M24 202h158" fill="none" stroke="#e2e8f0"/>
+  <rect x="35" y="151" width="25" height="51" rx="4" fill="#bae6fd"/>
+  <rect x="72" y="128" width="25" height="74" rx="4" fill="#38bdf8"/>
+  <rect x="109" y="139" width="25" height="63" rx="4" fill="#0ea5e9"/>
+  <rect x="146" y="111" width="25" height="91" rx="4" fill="#2563eb"/>
+</g>
+<g transform="translate(1010 81)">
+  <path d="M68 54v38M68 142v24" stroke="#60a5fa" stroke-width="2" fill="none"/>
+  <rect width="136" height="54" rx="12" fill="#172c49" stroke="#3b82f6"/>
+  <rect y="92" width="136" height="50" rx="12" fill="#102d39" stroke="#22d3ee"/>
+  <rect y="166" width="136" height="50" rx="12" fill="#1c2546" stroke="#818cf8"/>
+  <g text-anchor="middle" font-size="13" font-weight="600"><text x="68" y="32" fill="#bfdbfe">DOCUMENTS</text><text x="68" y="122" fill="#a5f3fc">KNOWLEDGE</text><text x="68" y="196" fill="#c7d2fe">DIAGRAMS</text></g>
+</g></g></svg>
